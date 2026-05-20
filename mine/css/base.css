@@ -1,0 +1,123 @@
+/* ===========================
+   古风表白书 - 基础变量与重置
+   =========================== */
+
+:root {
+  --bg: #f7f2e8;
+  --bg-deep: #ede4d3;
+  --paper: #fdfaf3;
+  --ink: #3d3226;
+  --ink-light: #6b5e4f;
+  --ink-fade: #a0937d;
+
+  --rouge: #b64549;
+  --rouge-soft: #d4a0a3;
+  --rouge-pale: #f2e0e0;
+
+  --gold: #b8963e;
+  --gold-pale: #e8d9b5;
+
+  --border: #d4c5b0;
+  --border-light: #e8ddd0;
+
+  --font-title: 'Ma Shan Zheng', cursive;
+  --font-body: 'Noto Serif SC', 'SimSun', 'STSong', serif;
+  --font-decorative: 'ZCOOL XiaoWei', serif;
+
+  --max-width: 720px;
+  --transition-slow: 0.8s ease;
+  --transition-normal: 0.5s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: clamp(17px, 2vw, 22px);
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 2;
+  letter-spacing: 0.5px;
+  overflow-x: hidden;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(182, 69, 73, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(184, 150, 62, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(182, 69, 73, 0.02) 0%, transparent 50%);
+  opacity: 0.6;
+}
+
+::selection {
+  background: var(--rouge-pale);
+  color: var(--rouge);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-fade);
+}
+
+/* ---- 花瓣画布 ---- */
+#petal-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ---- 进度条 ---- */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--rouge-soft), var(--rouge));
+  z-index: 150;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+/* ---- 背景图叠加层 ---- */
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+.bg-overlay.visible {
+  opacity: 0.08;
+}
+.bg-overlay img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(4px) brightness(1.1);
+}

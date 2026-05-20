@@ -1,0 +1,142 @@
+/* ===========================
+   CSS 纯代码古风背景
+   当没有图片时自动启用，有图片时图片优先
+   =========================== */
+
+:root {
+  --bg-ink1: radial-gradient(ellipse at 20% 80%, rgba(61, 50, 38, 0.12) 0%, transparent 50%);
+  --bg-ink2: radial-gradient(ellipse at 80% 20%, rgba(61, 50, 38, 0.08) 0%, transparent 40%);
+  --bg-ink3: radial-gradient(ellipse at 50% 60%, rgba(61, 50, 38, 0.06) 0%, transparent 45%);
+}
+
+/* ---- 默认底色 ---- */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* ---- 基础宣纸纹理 ---- */
+.bg-layer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 120px,
+      rgba(160, 147, 125, 0.02) 120px,
+      rgba(160, 147, 125, 0.02) 121px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 120px,
+      rgba(160, 147, 125, 0.015) 120px,
+      rgba(160, 147, 125, 0.015) 121px
+    );
+}
+
+/* ---- 水墨晕染层 ---- */
+.bg-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 15% 75%, rgba(61, 50, 38, 0.10) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 15%, rgba(61, 50, 38, 0.06) 0%, transparent 40%),
+    radial-gradient(ellipse at 55% 55%, rgba(61, 50, 38, 0.04) 0%, transparent 35%),
+    radial-gradient(ellipse at 70% 85%, rgba(61, 50, 38, 0.08) 0%, transparent 45%);
+  animation: ink-drift 30s ease-in-out infinite alternate;
+}
+
+@keyframes ink-drift {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.8; }
+}
+
+/* ---- 卷一: 展信 - 淡雅山水 ---- */
+.bg-chapter-greeting .bg-layer::before {
+  background:
+    radial-gradient(ellipse at 25% 70%, rgba(61, 50, 38, 0.12) 0%, transparent 45%),
+    radial-gradient(ellipse at 75% 25%, rgba(61, 50, 38, 0.07) 0%, transparent 35%),
+    radial-gradient(ellipse at 50% 50%, rgba(61, 50, 38, 0.04) 0%, transparent 50%);
+}
+
+/* ---- 卷二: 初见 - 暖金微光 ---- */
+.bg-chapter-moment .bg-layer::before {
+  background:
+    radial-gradient(ellipse at 30% 60%, rgba(184, 150, 62, 0.09) 0%, transparent 40%),
+    radial-gradient(ellipse at 70% 30%, rgba(184, 150, 62, 0.05) 0%, transparent 35%),
+    radial-gradient(ellipse at 50% 80%, rgba(182, 69, 73, 0.04) 0%, transparent 30%);
+}
+
+/* ---- 卷三: 游戏 - 暖色回忆 ---- */
+.bg-chapter-games .bg-layer::before {
+  background:
+    radial-gradient(ellipse at 25% 50%, rgba(184, 150, 62, 0.10) 0%, transparent 45%),
+    radial-gradient(ellipse at 75% 70%, rgba(182, 69, 73, 0.06) 0%, transparent 40%),
+    radial-gradient(ellipse at 60% 30%, rgba(184, 150, 62, 0.04) 0%, transparent 35%);
+}
+
+/* ---- 卷四: 守护 - 胭脂暖光 ---- */
+.bg-chapter-protect .bg-layer::before {
+  background:
+    radial-gradient(ellipse at 30% 40%, rgba(182, 69, 73, 0.10) 0%, transparent 45%),
+    radial-gradient(ellipse at 70% 60%, rgba(182, 69, 73, 0.05) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 80%, rgba(184, 150, 62, 0.05) 0%, transparent 35%);
+}
+
+/* ---- 卷五: 幻想 - 柔金梦幻 ---- */
+.bg-chapter-daydream .bg-layer::before {
+  background:
+    radial-gradient(ellipse at 40% 30%, rgba(184, 150, 62, 0.12) 0%, transparent 45%),
+    radial-gradient(ellipse at 60% 70%, rgba(184, 150, 62, 0.06) 0%, transparent 40%),
+    radial-gradient(ellipse at 20% 60%, rgba(182, 69, 73, 0.04) 0%, transparent 35%);
+}
+
+/* ---- 卷六: 变化 - 冷色偏暗 ---- */
+.bg-chapter-change .bg-layer::before {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(61, 50, 38, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 30%, rgba(61, 50, 38, 0.10) 0%, transparent 40%),
+    radial-gradient(ellipse at 40% 70%, rgba(61, 50, 38, 0.08) 0%, transparent 45%);
+}
+
+/* ---- 卷七: 断崖 - 冷灰困惑 ---- */
+.bg-chapter-cliff .bg-layer::before {
+  background:
+    radial-gradient(ellipse at 25% 40%, rgba(61, 50, 38, 0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 60%, rgba(61, 50, 38, 0.12) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 80%, rgba(61, 50, 38, 0.08) 0%, transparent 40%);
+}
+
+/* ---- 卷八: 真心 - 暖色回归 ---- */
+.bg-chapter-sincerity .bg-layer::before {
+  background:
+    radial-gradient(ellipse at 25% 40%, rgba(182, 69, 73, 0.08) 0%, transparent 40%),
+    radial-gradient(ellipse at 75% 60%, rgba(182, 69, 73, 0.05) 0%, transparent 35%),
+    radial-gradient(ellipse at 50% 20%, rgba(184, 150, 62, 0.07) 0%, transparent 30%);
+}
+
+/* ---- 如果有图片，覆盖 CSS 渐变 ---- */
+.bg-layer.with-image::before,
+.bg-layer.with-image::after {
+  background: none;
+}
+
+/* ---- 图片叠加 ---- */
+.bg-layer img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(4px) brightness(1.05) contrast(0.95);
+  opacity: 0.10;
+  transition: opacity 2s ease;
+}

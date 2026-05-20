@@ -1,0 +1,190 @@
+/* ===========================
+   入口页 & 占卜页
+   =========================== */
+
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+}
+.screen.active {
+  display: flex;
+}
+
+/* ---- 加载 ---- */
+#loader {
+  z-index: 9999;
+  flex-direction: column;
+  gap: 20px;
+}
+.loader-ring {
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--border-light);
+  border-top-color: var(--rouge-soft);
+  border-radius: 50%;
+  animation: loader-spin 1.4s linear infinite;
+}
+@keyframes loader-spin {
+  to { transform: rotate(360deg); }
+}
+.loader-text {
+  font-size: clamp(14px, 1.4vw, 16px);
+  color: var(--ink-fade);
+  letter-spacing: 3px;
+  font-family: var(--font-decorative);
+}
+
+/* ---- 入口 ---- */
+.gate-inner {
+  text-align: center;
+  padding: 40px 24px;
+  max-width: 520px;
+  width: 100%;
+}
+.gate-ding {
+  font-size: clamp(40px, 5vw, 56px);
+  margin-bottom: 24px;
+  opacity: 0;
+}
+.gate-line {
+  font-size: clamp(16px, 1.8vw, 20px);
+  color: var(--ink-fade);
+  line-height: 2;
+  opacity: 0;
+}
+.gate-line.prompt {
+  font-size: clamp(20px, 2.5vw, 26px);
+  color: var(--ink);
+  margin: 14px 0 36px;
+}
+.gate-form {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.gate-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 6px;
+  font-size: clamp(18px, 2vw, 22px);
+  font-family: var(--font-body);
+  color: var(--ink);
+  text-align: center;
+  width: 200px;
+  outline: none;
+  transition: border-color var(--transition-normal);
+  letter-spacing: 2px;
+}
+.gate-input:focus {
+  border-bottom-color: var(--rouge-soft);
+}
+.gate-input::placeholder {
+  color: var(--border);
+}
+.gate-btn {
+  margin-top: 28px;
+  padding: 10px 36px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  font-family: var(--font-body);
+  font-size: clamp(15px, 1.6vw, 18px);
+  color: var(--ink-fade);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  letter-spacing: 2px;
+}
+.gate-btn:hover {
+  border-color: var(--rouge-soft);
+  color: var(--rouge);
+  transform: translateY(-1px);
+}
+
+/* ---- 光标 ---- */
+.cursor {
+  display: inline-block;
+  width: 1.5px;
+  height: 1.2em;
+  background: var(--rouge-soft);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: cursor-blink 1.2s ease-in-out infinite;
+}
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ---- 占卜页 ---- */
+.fortune-inner {
+  text-align: center;
+  padding: 40px 24px;
+  max-width: 520px;
+  width: 100%;
+}
+.fortune-seal {
+  font-size: clamp(56px, 7vw, 72px);
+  margin-bottom: 28px;
+  opacity: 0.85;
+}
+.fortune-label {
+  font-size: clamp(13px, 1.5vw, 16px);
+  color: var(--ink-fade);
+  letter-spacing: 4px;
+  margin-bottom: 24px;
+  font-family: var(--font-decorative);
+}
+.fortune-text {
+  font-size: clamp(19px, 2.5vw, 24px);
+  color: var(--ink);
+  line-height: 2.2;
+  margin-bottom: 36px;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fortune-retry {
+  padding: 10px 32px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.5vw, 17px);
+  color: var(--ink-fade);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+.fortune-retry:hover {
+  border-color: var(--rouge-soft);
+  color: var(--rouge);
+}
+.fortune-note {
+  margin-top: 40px;
+  font-size: clamp(13px, 1.3vw, 15px);
+  color: var(--border);
+  letter-spacing: 1px;
+}
+
+/* ---- 装饰篆刻印章 ---- */
+.seal-mark {
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--rouge-soft);
+  border-radius: 4px;
+  color: var(--rouge-soft);
+  font-size: 16px;
+  font-family: var(--font-title);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-8deg);
+  opacity: 0.7;
+  line-height: 1.2;
+  padding: 2px;
+}

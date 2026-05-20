@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>书寄 · 一封手书</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;500;600&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/gate.css">
+    <link rel="stylesheet" href="css/bg-ink.css">
+    <link rel="stylesheet" href="css/chapters.css">
+</head>
+<body>
+
+    <div class="progress-bar" id="progress-bar"></div>
+
+    <canvas id="petal-canvas"></canvas>
+
+    <div class="bg-layer" id="bg-layer"></div>
+
+    <!-- ======== 加载页 ======== -->
+    <div id="loader" class="screen active">
+        <div class="loader-ring"></div>
+        <p class="loader-text">展 卷</p>
+    </div>
+
+    <!-- ======== 入口页 ======== -->
+    <div id="gate-screen" class="screen">
+        <div class="gate-inner">
+            <div class="gate-ding" id="gate-ding">
+                <span class="seal-mark">书<br>启</span>
+            </div>
+            <p class="gate-line" id="gate-line1"></p>
+            <p class="gate-line prompt" id="gate-line2"></p>
+            <div class="gate-form" id="gate-form">
+                <input type="text" class="gate-input" id="gate-name" placeholder="在此落款" autocomplete="off">
+                <br>
+                <button class="gate-btn" id="gate-btn">展 卷</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======== 占卜页 ======== -->
+    <div id="fortune-screen" class="screen">
+        <div class="fortune-inner">
+            <div class="fortune-seal">🔮</div>
+            <p class="fortune-label">今 日 运 势</p>
+            <p class="fortune-text" id="fortune-text"></p>
+            <button class="fortune-retry" id="fortune-retry">再求一签</button>
+            <p class="fortune-note">此签仅供消遣，愿你日日欢喜</p>
+        </div>
+    </div>
+
+    <!-- ======== 主内容区 ======== -->
+    <div id="main-content">
+
+        <div id="chapters-container"></div>
+
+        <div id="choice-container"></div>
+
+    </div>
+
+    <!-- ======== 查看完整书信按钮 ======== -->
+    <button id="letter-btn" class="replay-fab" style="bottom:140px;right:32px;opacity:0;" title="查看完整书信">
+        ✉
+    </button>
+
+    <!-- ======== 完整书信弹窗 ======== -->
+    <div id="letter-overlay" class="letter-overlay">
+        <div id="letter-container" class="letter-container">
+            <button id="letter-close" class="letter-close">&times;</button>
+            <div class="letter-header">
+                <h2>一封手书</h2>
+                <p class="letter-subtitle">展信佳</p>
+            </div>
+            <div id="letter-content" class="letter-body"></div>
+            <div class="letter-footer">
+                <span class="seal-mark-sm">书<br>毕</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======== 音乐控制 ======== -->
+    <button id="music-toggle" class="replay-fab" style="bottom:88px;right:32px;opacity:0.7;" title="背景音乐">
+        <span id="music-icon" style="font-size:18px;">🎵</span>
+    </button>
+
+    <!-- ======== 重新播放 ======== -->
+    <button class="replay-fab" id="replay-btn" title="重新展卷">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+    </button>
+
+    <script src="js/config.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/gate.js"></script>
+    <script src="js/chapters.js"></script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const params = new URLSearchParams(window.location.search);
+
+        if (params.has('reset')) {
+            localStorage.removeItem('sx_claimed');
+            console.log('[Test] Claim reset');
+        }
+        if (params.has('force-gd')) {
+            CONFIG.DEBUG_MODE = false;
+            CONFIG._forceGD = true;
+            console.log('[Test] Forcing Guangdong IP mode');
+        }
+
+        Effects.initPetals();
+        Effects.initBGM();
+        Effects.initInkBG();
+        Gate.init();
+    });
+    </script>
+
+</body>
+</html>
